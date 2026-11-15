@@ -46,10 +46,11 @@ UserScheme.methods.generateToken= async function(){
             userId:this._id.toString(),
             email:this.email,
             isadmin:this.isadmin
-    }, process.env.SERECT_KEY,
+    }, process.env.SECRET_KEY,
     {
         expiresIn:"15d"
-    });
+    }
+);
     }
     catch(err){
         console.log(err);

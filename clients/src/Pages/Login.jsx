@@ -1,20 +1,39 @@
 import logo1 from "../assets/images/logo1.png";
 import { useState } from "react";
+import {useNavigate} from "react-router-dom";
 import "../index.css";
 const Login=()=>{
     const [user, setUser] = useState({
       email: "",
       password: "",
     });
+    const navigate=useNavigate();
     const handleChange = (e) => {
       let name=e.target.name;
       let value=e.target.value;
   
       setUser({ ...user, [name]: value });
     };
-    const handleSubmit = (e) => {
+    const handleSubmit = async(e) => {
       e.preventDefault();
-      console.log(user);
+      try{
+        const response=await fetch("http://localhost:5000/api/auth/login",
+          {
+            method: "POST",
+            headers:{
+              "Content-Type": "application/json",
+            },
+            body:JSON.stringify(user),
+          });
+          if(response.ok){
+        setUser({email: "", password: ""});
+        alert("Login Successfully");
+        navigate("/");
+      }
+      }
+      catch(err){
+        console.log(err);
+      }
     }
     return(
     <section>

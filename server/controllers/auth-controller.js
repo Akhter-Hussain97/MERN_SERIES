@@ -25,7 +25,7 @@ const register= async(req, res)=>{
         res.status(500).json("internal server error");
     }
 };
-  const login= async(req, res)=>{
+  const login= async(req, res, next)=>{
       try{
             const {email, password}=req.body;
             const UserExist=await User.findOne({email});
@@ -33,17 +33,14 @@ const register= async(req, res)=>{
                 return res.status(400).json("Invalid Credientials");
             }
             //const passwordValid=await bcrypt.compare(password, UserExist.password);
-            const passwordValid=await bcrypt.comparePassword(password);
-            if(passwordValid){
+            const passwordValid=await UserExist.comparePassword(password);
+             if (!passwordValid) {
+                  return res.status(400).json("Invalid credentials");
+              }
             res.status(200).json({msg:"Login Successfully",
                 token:await UserExist.generateToken(),
                 userId: UserExist._id.toString()
             });
-        }
-        else{
-            res.status(400).json("Invalid email and password");
-        }
-
       }
       catch(err){
           // res.status(500).json("internal server error");
