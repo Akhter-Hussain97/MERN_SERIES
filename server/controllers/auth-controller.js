@@ -10,12 +10,12 @@ const home= async(req, res)=>{
 const register= async(req, res)=>{
     try{
         console.log(req.body);
-        const {username, email, phone, password, isadmin}=req.body;
+        const {username, email, phone, password}=req.body;
          const UserExist=await User.findOne({email});
          if(UserExist){
             return res.status(400).json("User already exist");
          }
-       const userCreated=await User.create({username, email, phone, password, isadmin});
+       const userCreated=await User.create({username, email, phone, password});
         res.status(200).json({msg:"Registration Successfully", 
             token:await userCreated.generateToken(),
             userId: userCreated._id.toString()

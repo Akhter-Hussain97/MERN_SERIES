@@ -1,5 +1,6 @@
 import logo from "../assets/images/logo.png";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../index.css";
 const Register = () => {
     const [user, setUser] = useState({
@@ -8,6 +9,7 @@ const Register = () => {
       phone: "",
       password: "",
     });
+    const navigate=useNavigate();
     const handleChange = (e) => {
       let name=e.target.name;
       let value=e.target.value;
@@ -23,15 +25,19 @@ const Register = () => {
         {
           method: "POST",
           headers:{
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
           body:JSON.stringify(user)
         }  
       );
+      const res_data = await response.json();
+    console.log("Server Response:", res_data);
       if(response.ok){
        setUser({username: "", email: "", phone: "", password: ""});
        alert("registration Successfully");
+       navigate("/login");
       }
+      else{alert( "Registration failed")}
     }
       catch(err){
         console.log('register', err);

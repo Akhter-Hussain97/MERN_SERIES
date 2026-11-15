@@ -20,7 +20,7 @@ const UserScheme=mongoose.Schema({
     },
     isadmin:{
         type : Boolean,
-        required:true
+        required:false
     }
 });
 
@@ -46,10 +46,10 @@ UserScheme.methods.generateToken= async function(){
             userId:this._id.toString(),
             email:this.email,
             isadmin:this.isadmin
-    }, process.env.SERECT_KEY),
+    }, process.env.SERECT_KEY,
     {
         expiresIn:"15d"
-    };
+    });
     }
     catch(err){
         console.log(err);
