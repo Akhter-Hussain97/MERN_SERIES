@@ -1,6 +1,7 @@
 import logo from "../assets/images/logo.png";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {useAuth} from "../store/auth";
 import "../index.css";
 const Register = () => {
     const [user, setUser] = useState({
@@ -10,6 +11,7 @@ const Register = () => {
       password: "",
     });
     const navigate=useNavigate();
+    const {storeTokenInLS}=useAuth();
     const handleChange = (e) => {
       let name=e.target.name;
       let value=e.target.value;
@@ -33,11 +35,12 @@ const Register = () => {
       const res_data = await response.json();
     console.log("Server Response:", res_data);
       if(response.ok){
+       storeTokenInLS(res_data.token);
        setUser({username: "", email: "", phone: "", password: ""});
        alert("registration Successfully");
        navigate("/login");
       }
-      else{alert( "Registration failed")}
+      else{alert(typeof res_data === "string" ? res_data : res_data.extraDetails || res_data.message || "Registration failed")}
     }
       catch(err){
         console.log('register', err);
@@ -64,7 +67,7 @@ const Register = () => {
             </div>
              <div className="form-group">
               <label htmlFor="phone">Phone</label>
-              <input type="number" id="phone" onChange={handleChange} value={user.phone}  name="phone" placeholder="Enter the phone number"/>
+              <input type="tel" id="phone" onChange={handleChange} value={user.phone}  name="phone" placeholder="Enter the phone number"/>
             </div>
             <div className="form-group">
               <label htmlFor="password">Password</label>

@@ -1,6 +1,7 @@
 import logo1 from "../assets/images/logo1.png";
 import { useState } from "react";
 import {useNavigate} from "react-router-dom";
+import {useAuth} from "../store/auth";
 import "../index.css";
 const Login=()=>{
     const [user, setUser] = useState({
@@ -8,6 +9,7 @@ const Login=()=>{
       password: "",
     });
     const navigate=useNavigate();
+    const {storeTokenInLS}=useAuth();
     const handleChange = (e) => {
       let name=e.target.name;
       let value=e.target.value;
@@ -25,10 +27,16 @@ const Login=()=>{
             },
             body:JSON.stringify(user),
           });
+          const res_data = await response.json();
+          console.log("status:", response.status, res_data);
           if(response.ok){
+             storeTokenInLS(res_data.token);
         setUser({email: "", password: ""});
         alert("Login Successfully");
         navigate("/");
+      }
+      else{
+        alert(typeof res_data === "string" ? res_data : res_data.extraDetails || res_data.message || "Login failed");
       }
       }
       catch(err){
