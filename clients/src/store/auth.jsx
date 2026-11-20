@@ -5,14 +5,14 @@ export const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [token, setToken]=useState(localStorage.getItem('token'));
   const storeTokenInLS = (serverToken) => {
-    return localStorage.setItem("token", serverToken);
+    setToken(serverToken);
+    localStorage.setItem("token", serverToken);
   };
-  let isLoggedIn=!!token;
-  console.log(isLoggedIn);
- const LogoutUser=()=>{
-     setToken("");
-     return localStorage.removeItem('token');
- }
+  const isLoggedIn = !!token;
+  const LogoutUser = () => {
+    setToken("");
+    localStorage.removeItem("token");
+  };
   return (
     <AuthContext.Provider value={{ storeTokenInLS, LogoutUser, isLoggedIn}}>
       {children}
@@ -27,6 +27,5 @@ export const useAuth = () => {
   }
   return authContextValue;
 };
-
 
 

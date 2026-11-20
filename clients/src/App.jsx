@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -8,6 +7,7 @@ import Service from "./pages/Service";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Errorbug from "./pages/Errorbug";
+import { Logout } from "./pages/Logout";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -21,6 +21,7 @@ function App() {
         <Route path="/service" element={<Service />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/logout" element={<Logout />} />
         <Route path="*" element={<Errorbug />}/>
       </Routes>
     </BrowserRouter>
