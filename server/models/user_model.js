@@ -27,7 +27,7 @@ const UserScheme=mongoose.Schema({
 UserScheme.pre("save", async function(next){
   const user= this;
   if(!user.isModified("password")){
-    next(); //skip this process
+    return next(); //skip this process
   }
   try{
   const genSalt=await bcrypt.genSalt(10);
