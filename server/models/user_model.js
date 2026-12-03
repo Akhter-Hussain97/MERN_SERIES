@@ -8,7 +8,10 @@ const UserScheme=mongoose.Schema({
     },
     email:{
         type : String,
-        required:true
+        required:true,
+        unique:true,
+        lowercase:true,
+        trim:true
     }, 
     phone:{
         type : String,
@@ -20,7 +23,7 @@ const UserScheme=mongoose.Schema({
     },
     isadmin:{
         type : Boolean,
-        required:false
+        default:false
     }
 });
 
@@ -41,20 +44,16 @@ UserScheme.pre("save", async function(next){
 
 // json web token
 UserScheme.methods.generateToken= async function(){
-    try{
-        return jwt.sign({
+    // errors are thrown so register/login return an error instead of a 200 with no token
+    return jwt.sign(
+        {
             userId:this._id.toString(),
             email:this.email,
             isadmin:this.isadmin
-    }, process.env.SECRET_KEY,
-    {
-        expiresIn:"15d"
-    }
-);
-    }
-    catch(err){
-        console.log(err);
-    }
+        },
+        process.env.SECRET_KEY,
+        { expiresIn:"15d" }
+    );
 };
    UserScheme.methods.comparePassword=async function(password){
       return await bcrypt.compare(password, this.password);

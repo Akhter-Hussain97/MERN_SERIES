@@ -1,5 +1,6 @@
- import form from "../assets/images/form.png";
- import { useState } from "react";
+import form from "../assets/images/form.png";
+ import { useState, useEffect } from "react";
+ import {useAuth} from "../store/auth";
  import "../index.css";
 const Contact=()=>{
     const [contact, setContact]=useState(
@@ -9,15 +10,52 @@ const Contact=()=>{
             message: "",
         }
     );
+    const {user}=useAuth();
+
+    // pre-fill name and email once the logged-in user has loaded
+    useEffect(()=>{
+        if(user){
+            setContact((prev)=>({
+                ...prev,
+                username: user.username || "",
+                email: user.email || "",
+            }));
+        }
+    }, [user]);
+
     const handleChange=(e)=>{
         let name=e.target.name;
         let value=e.target.value;
         setContact({...contact, [name]: value});
     };
-    const HandleSubmit=(e)=>{
+    const HandleSubmit= async(e)=>{
         e.preventDefault();
-        console.log(contact);
+        try{
+          const response= await fetch("http://localhost:5000/api/form/contact",
+            {
+                method: "POST",
+                headers: {
+                    'Content-Type': "application/json"
+                }, 
+                body:JSON.stringify(contact),
+            });
+            const data= await response.json();
+            console.log("status:", response.status, data);
+            if(response.ok){
+                setContact((prev)=>({ ...prev, message: "" }));
+                alert("Message sent successfully");
+            }
+            else{
+                alert(data.extraDetails || data.message || "Message not sent");
+            }
+        }
+        catch(error){
+            console.log("Message not Send");
+            console.log(error);
+        }
     };
+
+
     return(
         <section className="contact-sec">
         <main>
