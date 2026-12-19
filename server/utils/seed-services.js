@@ -6,11 +6,11 @@ const Service = require("../models/service_model");
 
 const sampleServices = [
     { service: "Web Development", description: "Responsive websites and web apps built with the MERN stack.", price: "50,000", provider: "Shirani Tech" },
-    { service: "Mobile App Development", description: "Cross-platform mobile apps for Android and iOS.", price: "80,000", provider: "Shirani Tech" },
-    { service: "UI/UX Design", description: "Clean, user-friendly interface and experience design.", price: "30,000", provider: "Shirani Tech" },
-    { service: "Digital Marketing", description: "SEO, social media and ad campaigns to grow your business.", price: "25,000", provider: "Shirani Tech" },
-    { service: "Cloud Hosting", description: "Secure deployment, hosting and maintenance for your apps.", price: "15,000", provider: "Shirani Tech" },
-    { service: "Technical Support", description: "Ongoing bug fixing, updates and technical help.", price: "10,000", provider: "Shirani Tech" }
+    { service: "Mobile App Development", description: "Cross-platform mobile apps for Android and iOS.", price: "80,000", provider: "Zn Tech" },
+    { service: "UI/UX Design", description: "Clean, user-friendly interface and experience design.", price: "30,000", provider: "Shb Tech" },
+    { service: "Digital Marketing", description: "SEO, social media and ad campaigns to grow your business.", price: "25,000", provider: "Nvtv Tech" },
+    { service: "Cloud Hosting", description: "Secure deployment, hosting and maintenance for your apps.", price: "15,000", provider: "Utev Tech" },
+    { service: "Technical Support", description: "Ongoing bug fixing, updates and technical help.", price: "10,000", provider: "Teach Tech" }
 ];
 
 const seed = async () => {
